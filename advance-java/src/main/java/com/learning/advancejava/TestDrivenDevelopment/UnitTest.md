@@ -60,3 +60,30 @@ Test Driven Development (TDD):
 2. Green: Write Application code to make Unit test pass
 3. Refactor: Clean up. Improve Unit Test and Application Code
 4. Repeat: Repeat above steps until all your functionality is implemented
+
+Mockito: It is a testing framework created for Java. It allows us to easily create test doubles objects in Unit tests.
+Test Doubles: An object that can ?
+Eg: 1. Mock, 2. Fake, 3. Spy, 4. Stub
+Mockito help us create fake and Mock object
+
+Exception stubbing: 
+
+How to stub void method.
+Do Nothing
+
+Calling Real Method:
+
+
+Code Coverage:
+Green Bar: Indicate Lines of code that were fully covered by unit test
+Red Bar: Lines of code that were not covered
+Orange: Means that lines that were partially covered
+
+
+Jacoco Code Coverage:
+Miss Instructions: This contains covered instructions (Green) and uncovered instruction(Red)
+Cov: Contains the code that were covered
+Miss Branch: These are the if conditions in the code and the switch branches
+Cxty: This means cytramix complexity. It is a metrix that indicate the complexity of the code. 
+Eg: If your code contains no control statemnet, the cytramix condition will be just one
+If the method contains at least one if condition, the cytramix condition will be at least 2
