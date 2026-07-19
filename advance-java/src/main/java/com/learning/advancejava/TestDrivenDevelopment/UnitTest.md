@@ -1,89 +1,690 @@
-Unit Test: This is a test verify the behavior of the smallest testable part of an application,
-typically a single function or method
-Regression: It helps to make sure new code changes does not break existing code
-Principle of writing Unit Test:
-1. Fast: Unit test run fast
-2. Independent: Unit tests are independent. It should not depend on the other
-3. Repeatable: Unit tests are repeatable.
-4. Self Validating: Unit test validate itself
+# Test-Driven Development (TDD) Notes
 
-Testing Pyramid:
-3. End-to-End Testing: Testing software that runs from beginning to end
-2. Integration Testing: Application code is tested without mocking database or HTTP connections. 
-It communicates with internal or external system
-1. Unit Testing
+---
 
-JUnit 5: It is the combination of 3 things
-* JUnit Platform - The JUnit platform serves as a foundation for launching testing frameworks on the JVM
-* JUnit Jupiter - 
-* JUnit Vintage -  Test Engine to run JUnit 3 and JUnit4 base test
+# What is Unit Testing?
 
-3 main session of a unit test
-1. Arrange is also call Given
-2. Act is also call When
-3. Assert will be call Then
+A **Unit Test** verifies the behavior of the **smallest testable unit** of an application, usually a single:
 
+- Method
+- Function
+- Class
 
-Different Testing Annotation
-1. @BeforeAll: This will be executed before all test method. Use to prepare resources before any test method can be executed
-Eg: Database connectivity
-2. @AfterAll: This test method will be executed after all test method. Like clean up
-3. @BeforeEach: Will execute before each unit test method. Eg: If all the test method create a new object
-4. @AfterEach Will be executed after each unit test. For clean up purposes
+The goal is to ensure that each unit behaves correctly in isolation.
 
+Example:
 
-@Annotation to Disable Unit Test: eg → @Disabled("This test need to be checkout later")
+```java
+public int add(int a, int b){
+    return a + b;
+}
+```
 
-Input parameters:
+A unit test verifies that this method returns the expected result for different inputs.
 
+---
 
-@CSVSource Annotation: This annotation allows us to supply a list of arguments as comma separated values
+# Why Unit Testing?
 
-@CSVFileSource : is a JUnit 5 parameterized testing annotation that lets you read test data from a CSV file instead of 
-hardcoding values in your test.
+Unit testing helps us:
 
-@ValueSource: @ValueSource is a JUnit 5 parameterized testing annotation that lets you run the same test
-multiple times using a single column of values.
+- Detect bugs early
+- Improve code quality
+- Refactor code safely
+- Document expected behavior
+- Increase confidence when making code changes
 
+---
 
-@RepeatedTest(3) : This will allow the test to run 3x
+# What is Regression Testing?
 
-How to run Unit Test In order
-@TestMethodOrder is a JUnit 5 annotation that tells JUnit the order in which test methods should run.
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class): This execute the test base on their index
+Regression testing verifies that **new code changes have not broken existing functionality.**
 
+Example:
 
-Order of Unit Test Class:
+You fix a login bug.
 
-Test Driven Development (TDD):
-1. Red: Write Unit Test that fails
-2. Green: Write Application code to make Unit test pass
-3. Refactor: Clean up. Improve Unit Test and Application Code
-4. Repeat: Repeat above steps until all your functionality is implemented
+Regression tests ensure:
 
-Mockito: It is a testing framework created for Java. It allows us to easily create test doubles objects in Unit tests.
-Test Doubles: An object that can ?
-Eg: 1. Mock, 2. Fake, 3. Spy, 4. Stub
-Mockito help us create fake and Mock object
+- Login still works
+- Registration still works
+- Password reset still works
 
-Exception stubbing: 
+---
 
-How to stub void method.
-Do Nothing
+# Principles of Good Unit Tests (FIRST)
 
-Calling Real Method:
+A good unit test follows the **FIRST** principles.
 
+## F - Fast
 
-Code Coverage:
-Green Bar: Indicate Lines of code that were fully covered by unit test
-Red Bar: Lines of code that were not covered
-Orange: Means that lines that were partially covered
+Tests should execute quickly.
 
+Unit tests should finish in milliseconds.
 
-Jacoco Code Coverage:
-Miss Instructions: This contains covered instructions (Green) and uncovered instruction(Red)
-Cov: Contains the code that were covered
-Miss Branch: These are the if conditions in the code and the switch branches
-Cxty: This means cytramix complexity. It is a metrix that indicate the complexity of the code. 
-Eg: If your code contains no control statemnet, the cytramix condition will be just one
-If the method contains at least one if condition, the cytramix condition will be at least 2
+---
+
+## I - Independent
+
+Each test should be independent.
+
+A test should never depend on another test.
+
+---
+
+## R - Repeatable
+
+Tests should produce the same result every time regardless of:
+
+- Machine
+- Environment
+- Execution order
+
+---
+
+## S - Self-Validating
+
+A unit test should determine whether it passes or fails automatically using assertions.
+
+Example:
+
+```java
+assertEquals(expected, actual);
+```
+
+---
+
+## T - Timely
+
+Write tests before or alongside production code (TDD).
+
+---
+
+# Testing Pyramid
+
+The testing pyramid recommends writing many unit tests and fewer integration and end-to-end tests.
+
+```
+          End-to-End Tests
+        --------------------
+        Integration Tests
+    -------------------------
+          Unit Tests
+```
+
+## 1. Unit Tests
+
+- Fast
+- Mock dependencies
+- Test a single class or method
+
+---
+
+## 2. Integration Tests
+
+Test multiple components working together.
+
+Usually involves:
+
+- Database
+- REST APIs
+- Messaging
+- Spring Context
+
+Mocks are used sparingly.
+
+Example:
+
+```
+Controller
+     ↓
+Service
+     ↓
+Repository
+     ↓
+Database
+```
+
+---
+
+## 3. End-to-End (E2E) Tests
+
+Tests the entire application from the user's perspective.
+
+Example:
+
+User opens website
+
+↓
+
+Logs in
+
+↓
+
+Makes payment
+
+↓
+
+Receives confirmation
+
+---
+
+# JUnit 5 Architecture
+
+JUnit 5 consists of three major modules.
+
+## JUnit Platform
+
+Provides the foundation for launching testing frameworks on the JVM.
+
+---
+
+## JUnit Jupiter
+
+The programming model for writing JUnit 5 tests.
+
+Contains:
+
+- @Test
+- @BeforeEach
+- Assertions
+- Parameterized Tests
+
+---
+
+## JUnit Vintage
+
+Allows older JUnit 3 and JUnit 4 tests to run on the JUnit 5 platform.
+
+---
+
+# Arrange • Act • Assert (AAA)
+
+Every unit test should follow three sections.
+
+## Arrange (Given)
+
+Prepare data and objects.
+
+## Act (When)
+
+Execute the method under test.
+
+## Assert (Then)
+
+Verify the result.
+
+Example:
+
+```java
+// Arrange
+Calculator calculator = new Calculator();
+
+// Act
+int result = calculator.add(2,3);
+
+// Assert
+assertEquals(5,result);
+```
+
+---
+
+# JUnit Lifecycle Annotations
+
+## @BeforeAll
+
+Runs once before all test methods.
+
+Used for expensive setup.
+
+Example:
+
+- Database connection
+- Embedded server
+
+Must be static unless using:
+
+```java
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+```
+
+---
+
+## @AfterAll
+
+Runs once after all tests.
+
+Used for cleanup.
+
+---
+
+## @BeforeEach
+
+Runs before every test.
+
+Common use:
+
+```java
+calculator = new Calculator();
+```
+
+---
+
+## @AfterEach
+
+Runs after every test.
+
+Used for cleanup.
+
+---
+
+# Disable Tests
+
+```java
+@Disabled("Waiting for bug fix")
+```
+
+Temporarily skips a test.
+
+---
+
+# Parameterized Testing
+
+Allows one test method to run multiple times with different inputs.
+
+---
+
+## @ValueSource
+
+Single column of values.
+
+```java
+@ValueSource(strings={"John","Mary","Bob"})
+```
+
+---
+
+## @CsvSource
+
+Comma-separated values.
+
+```java
+@CsvSource({
+"2,3,5",
+"5,5,10"
+})
+```
+
+---
+
+## @CsvFileSource
+
+Reads test data from a CSV file.
+
+```java
+@CsvFileSource(resources="/users.csv")
+```
+
+Useful when there are many test cases.
+
+---
+
+# Repeated Tests
+
+```java
+@RepeatedTest(3)
+```
+
+Runs the same test three times.
+
+Useful for testing random or unstable logic.
+
+---
+
+# Test Execution Order
+
+Normally JUnit executes tests in any order.
+
+To define an order:
+
+```java
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+```
+
+Example:
+
+```java
+@Order(1)
+
+@Order(2)
+
+@Order(3)
+```
+
+---
+
+# Test Driven Development (TDD)
+
+TDD follows the Red-Green-Refactor cycle.
+
+## Red
+
+Write a failing test.
+
+---
+
+## Green
+
+Write the minimum amount of code needed to make the test pass.
+
+---
+
+## Refactor
+
+Improve the code while keeping all tests passing.
+
+---
+
+## Repeat
+
+Repeat until the feature is complete.
+
+---
+
+# Mockito
+
+Mockito is a Java testing framework used to create **test doubles**.
+
+It allows unit tests to isolate a class by replacing real dependencies.
+
+Example:
+
+```java
+@Mock
+UserRepository repository;
+
+@InjectMocks
+UserService service;
+```
+
+---
+
+# Test Doubles
+
+## Dummy
+
+Object passed but never used.
+
+---
+
+## Fake
+
+Simplified implementation.
+
+Example:
+
+An in-memory database.
+
+---
+
+## Stub
+
+Returns predefined data.
+
+---
+
+## Mock
+
+Verifies interactions.
+
+Example:
+
+```java
+verify(repository).save(user);
+```
+
+---
+
+## Spy
+
+Wraps a real object while allowing verification or partial mocking.
+
+---
+
+# Mockito Stubbing
+
+## Return Values
+
+```java
+when(repository.findById(1L))
+.thenReturn(user);
+```
+
+---
+
+## Throw Exceptions
+
+```java
+when(repository.findById(1L))
+.thenThrow(new RuntimeException());
+```
+
+---
+
+# Stubbing Void Methods
+
+```java
+doNothing()
+.when(emailService)
+.sendEmail(any());
+```
+
+---
+
+## Throw Exception
+
+```java
+doThrow(new RuntimeException())
+.when(emailService)
+.sendEmail(any());
+```
+
+---
+
+## Call Real Method
+
+```java
+doCallRealMethod()
+.when(service)
+.calculate();
+```
+
+---
+
+# Code Coverage
+
+## Green
+
+Fully covered.
+
+---
+
+## Yellow / Orange
+
+Partially covered.
+
+Usually means:
+
+- One branch executed
+- Another branch not executed
+
+---
+
+## Red
+
+Not covered.
+
+---
+
+# JaCoCo Metrics
+
+## Instructions
+
+Individual Java bytecode instructions executed.
+
+---
+
+## Branches
+
+Coverage of:
+
+- if
+- else
+- switch
+
+---
+
+## Complexity (Cyclomatic Complexity)
+
+Measures how many independent execution paths exist.
+
+Formula:
+
+```
+Complexity = Number of decision paths + 1
+```
+
+Example:
+
+No if statements:
+
+Complexity = 1
+
+One if statement:
+
+Complexity = 2
+
+---
+
+## Methods
+
+Methods executed.
+
+---
+
+## Classes
+
+Classes executed.
+
+---
+
+## Line Coverage
+
+Lines of code executed.
+
+---
+
+# Spring Boot Layers
+
+```
+Controller
+      ↓
+Service
+      ↓
+Repository
+      ↓
+Database
+```
+
+---
+
+## @RestController
+
+Defines REST API endpoints.
+
+Example:
+
+```java
+@GetMapping("/users")
+```
+
+---
+
+## @Service
+
+Contains business logic.
+
+Coordinates repositories and external services.
+
+---
+
+## @Repository
+
+Handles database access.
+
+Usually communicates using Spring Data JPA.
+
+---
+
+# Integration Testing
+
+Integration testing verifies multiple components working together.
+
+Examples:
+
+- Controller + Service + Repository
+- REST API + Database
+- Kafka + Service
+- Service + External HTTP API
+
+Unlike unit tests, dependencies are usually real.
+
+---
+
+# @SpringBootTest
+
+Loads the complete Spring Boot application context.
+
+It starts:
+
+- Beans
+- Configuration
+- Dependency Injection
+- Embedded Web Server (if configured)
+
+Used for integration testing.
+
+Example:
+
+```java
+@SpringBootTest
+class UserIntegrationTest {
+
+}
+```
+
+---
+
+# Unit Test vs Integration Test
+
+| Unit Test | Integration Test |
+|------------|------------------|
+| Tests one class | Tests multiple layers |
+| Uses mocks | Uses real Spring beans |
+| Very fast | Slower |
+| No Spring Context | Loads Spring Context |
+| No database | Can use database |
+| No HTTP | Can test REST endpoints |
+
+---
+
+# Best Practices
+
+- Write descriptive test names.
+- Test one behavior per test.
+- Keep tests independent.
+- Use AAA (Arrange, Act, Assert).
+- Mock external dependencies in unit tests.
+- Use integration tests to verify components work together.
+- Keep tests readable.
+- Aim for meaningful code coverage rather than 100%.
