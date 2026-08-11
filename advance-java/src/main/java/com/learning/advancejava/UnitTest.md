@@ -688,3 +688,46 @@ class UserIntegrationTest {
 - Use integration tests to verify components work together.
 - Keep tests readable.
 - Aim for meaningful code coverage rather than 100%.
+
+# @WebMvcTest :
+- Tell spring framework to test controllers only. It run faster than IT test
+# AutoConfigureMockMvc
+- It auto configurat
+
+MockMVCRequest Builder
+
+@MockBean : Create a mock object
+
+@SpringBootTest: 
+
+@TestPropertySource:
+
+
+Integration Test to test Data Layer:
+JPA Entity: This will describe information we need to store in our application data base.
+eg: user database will contain the user information object. 
+
+
+JPA Repository:
+
+Test Containers: Java library that help you run Docker Containers for your application dependencies 
+such as databases or web servers directly from your test code.
+It helps you test your application against real systems
+
+Rest Assured: It is s java library that is use to test REST APIs. It helps test JSON and XML responses.
+It uses BDD (Behavior Driven development)
+Eg:
+.given()
+        .body(newUser)
+.when()
+        .post("/users")
+.then()
+        .body("id", notNullValue());
+
+Note:  Both MockMvc and REST Assured are prominent testing frameworks widely used in the Java ecosystem (especially within Spring Boot) 
+to validate REST APIs and web controllers
+
+Rest Assured allowed us to send Actual REST APIs 
+
+When do we use which??
+

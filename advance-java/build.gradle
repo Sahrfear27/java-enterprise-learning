@@ -20,22 +20,44 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter'
-    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.1'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    compileOnly 'org.projectlombok:lombok:1.18.36'
-    annotationProcessor 'org.projectlombok:lombok:1.18.36'
-    testCompileOnly 'org.projectlombok:lombok:1.18.36'
-    testAnnotationProcessor 'org.projectlombok:lombok:1.18.36'
+
+    // REST API / Spring MVC
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Database / JPA / Hibernate
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // PostgreSQL JDBC Driver
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Request validation: @Valid, @NotBlank, @Email, etc.
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Spring Security - keep if your lab will implement authentication
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+
+    // ModelMapper - Request -> DTO -> Entity -> Response
+    implementation 'org.modelmapper:modelmapper:3.2.4'
+
+    // Development
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    testImplementation("org.mockito:mockito-junit-jupiter:5.23.0")
-    implementation("org.springframework.boot:spring-boot-starter-web:4.1.0")
-    testImplementation("org.springframework.boot:spring-boot-starter-test:4.1.0")
-    implementation("org.springframework.boot:spring-boot-starter-security:4.1.0")
+
+    // Testing: JUnit 5, Mockito, Spring Test, MockMvc, etc.
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    testImplementation 'io.rest-assured:rest-assured:5.5.6'
 }
 
 tasks.named('test') {
     useJUnitPlatform()
-    testLogging.showStandardStreams=true
+    testLogging.showStandardStreams = true
 }
